@@ -3,44 +3,47 @@
 
 #define LIMIT 10
 
-int numbers_are_distinct(int *numbers)
+int numbers_are_distinct(int first, int second, int third, int fourth, int fifth, int sixth, int seventh, int eighth, int ninth)
 {
-    for (int i = 0; i < LIMIT; i++)
-    {
-        for (int j = i + 1; j < LIMIT; j++)
-        {
-            if (numbers[i] == numbers[j])
-            {
-                return 0;
-            }
-        }
-    }
-
-    return 1;
+    return first != second && first != third && first != fourth &&
+           first != fifth && first != sixth && first != seventh &&
+           first != eighth && first != ninth &&
+           second != third && second != fourth && second != fifth &&
+           second != sixth && second != seventh && second != eighth &&
+           second != ninth &&
+           third != fourth && third != fifth && third != sixth &&
+           third != seventh && third != eighth && third != ninth &&
+           fourth != fifth && fourth != sixth && fourth != seventh &&
+           fourth != eighth && fourth != ninth &&
+           fifth != sixth && fifth != seventh && fifth != eighth &&
+           fifth != ninth &&
+           sixth != seventh && sixth != eighth && sixth != ninth &&
+           seventh != eighth && seventh != ninth &&
+           eighth != ninth;
 }
 
-int sums_are_equal(int *numbers)
+int sums_are_equal(int first, int second, int third, int fourth, int fifth, int sixth, int seventh, int eighth, int ninth)
 {
-    int top_row_sum = numbers[0] + numbers[1] + numbers[2];
-    int middle_row_sum = numbers[3] + numbers[4] + numbers[5];
-    int bottom_row_sum = numbers[6] + numbers[7] + numbers[8];
+    int top_row_sum = first + second + third;
+    int middle_row_sum = fourth + fifth + sixth;
+    int bottom_row_sum = seventh + eighth + ninth;
 
     if (top_row_sum != middle_row_sum || top_row_sum != bottom_row_sum)
     {
         return 0;
     }
 
-    int left_column_sum = numbers[0] + numbers[3] + numbers[6];
-    int middle_column_sum = numbers[1] + numbers[4] + numbers[7];
-    int right_column_sum = numbers[2] + numbers[5] + numbers[8];
+    int left_column_sum = first + fourth + seventh;
+    int middle_column_sum = second + fifth + eighth;
+    int right_column_sum = third + sixth + ninth;
 
     if (top_row_sum != left_column_sum || top_row_sum != middle_column_sum || top_row_sum != right_column_sum)
     {
         return 0;
     }
 
-    int top_left_bottom_right_sum = numbers[0] + numbers[4] + numbers[8];
-    int top_right_bottom_left_sum = numbers[2] + numbers[4] + numbers[6];
+    int top_left_bottom_right_sum = first + fifth + ninth;
+    int top_right_bottom_left_sum = third + fifth + seventh;
 
     return top_row_sum == top_left_bottom_right_sum && top_row_sum == top_right_bottom_left_sum;
 }
@@ -73,20 +76,18 @@ int main(void)
                                 {
                                     for (int ninth = 0; ninth < LIMIT; ninth++)
                                     {
-                                        int square[9] = {squareNumbers[first], squareNumbers[second], squareNumbers[third], squareNumbers[fourth], squareNumbers[fifth], squareNumbers[sixth], squareNumbers[seventh], squareNumbers[eighth], squareNumbers[ninth]};
-
-                                        if (!numbers_are_distinct(square))
+                                        if (!numbers_are_distinct(squareNumbers[first], squareNumbers[second], squareNumbers[third], squareNumbers[fourth], squareNumbers[fifth], squareNumbers[sixth], squareNumbers[seventh], squareNumbers[eighth], squareNumbers[ninth]))
                                         {
                                             continue;
                                         }
 
-                                        if (!sums_are_equal(square))
+                                        if (!sums_are_equal(squareNumbers[first], squareNumbers[second], squareNumbers[third], squareNumbers[fourth], squareNumbers[fifth], squareNumbers[sixth], squareNumbers[seventh], squareNumbers[eighth], squareNumbers[ninth]))
                                         {
                                             continue;
                                         }
 
                                         printf("Magic square found!\n");
-                                        printf("\n\n%d %d %d\n%d %d %d\n%d %d %d\n\n", square[0], square[1], square[2], square[3], square[4], square[5], square[6], square[7], square[8]);
+                                        printf("\n\n%d %d %d\n%d %d %d\n%d %d %d\n\n", squareNumbers[first], squareNumbers[second], squareNumbers[third], squareNumbers[fourth], squareNumbers[fifth], squareNumbers[sixth], squareNumbers[seventh], squareNumbers[eighth], squareNumbers[ninth]);
                                     }
                                 }
                             }
