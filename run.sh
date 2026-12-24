@@ -2,4 +2,4 @@
 
 ./build.sh
 target/main
-rm -rf target
+./clean.sh

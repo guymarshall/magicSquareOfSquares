@@ -7,4 +7,4 @@ fi
 
 ./build.sh
 hyperfine --warmup 5 -n "Magic Square of Squares" -r 50 'target/main'
-rm -rf target
+./clean.sh
