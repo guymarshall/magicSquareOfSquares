@@ -88,6 +88,10 @@ int main(void)
 
                                         printf("Magic square found!\n");
                                         printf("\n\n%d %d %d\n%d %d %d\n%d %d %d\n\n", squareNumbers[first], squareNumbers[second], squareNumbers[third], squareNumbers[fourth], squareNumbers[fifth], squareNumbers[sixth], squareNumbers[seventh], squareNumbers[eighth], squareNumbers[ninth]);
+
+                                        free(squareNumbers);
+
+                                        return 0;
                                     }
                                 }
                             }
