@@ -100,5 +100,7 @@ int main(void)
         printf("%d/%d\n", first + 1, LIMIT);
     }
 
+    free(squareNumbers);
+
     return 0;
 }
