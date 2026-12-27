@@ -51,6 +51,11 @@ int sums_are_equal(int first, int second, int third, int fourth, int fifth, int 
 int main(void)
 {
     int *squareNumbers = (int *)malloc(LIMIT * sizeof(int));
+    if (squareNumbers == NULL)
+    {
+        printf("Failed to allocate memory for \"squareNumbers\"\n");
+        return 1;
+    }
 
     for (int i = 0; i < LIMIT; i++)
     {
