@@ -50,17 +50,17 @@ int sums_are_equal(int first, int second, int third, int fourth, int fifth, int 
 
 int main(void)
 {
-    int *squareNumbers = (int *)malloc(LIMIT * sizeof(int));
-    if (squareNumbers == NULL)
+    int *square_numbers = (int *)malloc(LIMIT * sizeof(int));
+    if (square_numbers == NULL)
     {
-        printf("Failed to allocate memory for \"squareNumbers\"\n");
+        printf("Failed to allocate memory for \"square_numbers\"\n");
         return 1;
     }
 
     for (int i = 0; i < LIMIT; i++)
     {
-        // squareNumbers[i] = (i + 1) * (i + 1);
-        squareNumbers[i] = i + 1;
+        // square_numbers[i] = (i + 1) * (i + 1);
+        square_numbers[i] = i + 1;
     }
 
     for (int first = 0; first < LIMIT; first++)
@@ -81,20 +81,20 @@ int main(void)
                                 {
                                     for (int ninth = 0; ninth < LIMIT; ninth++)
                                     {
-                                        if (!numbers_are_distinct(squareNumbers[first], squareNumbers[second], squareNumbers[third], squareNumbers[fourth], squareNumbers[fifth], squareNumbers[sixth], squareNumbers[seventh], squareNumbers[eighth], squareNumbers[ninth]))
+                                        if (!numbers_are_distinct(square_numbers[first], square_numbers[second], square_numbers[third], square_numbers[fourth], square_numbers[fifth], square_numbers[sixth], square_numbers[seventh], square_numbers[eighth], square_numbers[ninth]))
                                         {
                                             continue;
                                         }
 
-                                        if (!sums_are_equal(squareNumbers[first], squareNumbers[second], squareNumbers[third], squareNumbers[fourth], squareNumbers[fifth], squareNumbers[sixth], squareNumbers[seventh], squareNumbers[eighth], squareNumbers[ninth]))
+                                        if (!sums_are_equal(square_numbers[first], square_numbers[second], square_numbers[third], square_numbers[fourth], square_numbers[fifth], square_numbers[sixth], square_numbers[seventh], square_numbers[eighth], square_numbers[ninth]))
                                         {
                                             continue;
                                         }
 
                                         printf("Magic square found!\n");
-                                        printf("\n\n%d %d %d\n%d %d %d\n%d %d %d\n\n", squareNumbers[first], squareNumbers[second], squareNumbers[third], squareNumbers[fourth], squareNumbers[fifth], squareNumbers[sixth], squareNumbers[seventh], squareNumbers[eighth], squareNumbers[ninth]);
+                                        printf("\n\n%d %d %d\n%d %d %d\n%d %d %d\n\n", square_numbers[first], square_numbers[second], square_numbers[third], square_numbers[fourth], square_numbers[fifth], square_numbers[sixth], square_numbers[seventh], square_numbers[eighth], square_numbers[ninth]);
 
-                                        free(squareNumbers);
+                                        free(square_numbers);
 
                                         return 0;
                                     }
@@ -109,7 +109,7 @@ int main(void)
         printf("%d/%d\n", first + 1, LIMIT);
     }
 
-    free(squareNumbers);
+    free(square_numbers);
 
     return 0;
 }
