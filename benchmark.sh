@@ -5,6 +5,4 @@ then
     sudo apt install hyperfine -y
 fi
 
-./build.sh
-hyperfine --warmup 5 -n "Magic Square of Squares" -r 50 'target/main'
-./clean.sh
+hyperfine --prepare "cargo build --release" --warmup 5 -n "Magic Square of Squares" -r 50 "cargo run --release"
